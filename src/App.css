@@ -66,9 +66,9 @@ body {
   background: var(--timberwolf);
   width: 9px;
   height: 9px;
-  translate: 0px -4px;
-  border-radius: 50%;
-  z-index: 1;
+  translate: 0px -5px;
+  z-index: 4;
+  cursor: pointer;
 }
 
 .hour-hand {
@@ -78,15 +78,19 @@ body {
 }
 
 .minute-hand {
-  width: 6px;
+  width: 8px;
   height: 45%;
   z-index: 2;
 }
 
 .second-hand {
-  width: 5px;
+  width: 8px;
   height: 48%;
   z-index: 1;
+}
+
+.pointer {
+  cursor: pointer;
 }
 
 .card {
@@ -217,8 +221,9 @@ input {
   background: rgb(0 0 0 / 10%);
   backdrop-filter: blur(8px);
   border-radius: 24px;
-  width: 340px;
+  width: 280px;
   height: 10vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -228,6 +233,25 @@ input {
   flex-grow: 1;
   font-size: 2vh;
   text-transform: capitalize;
+  color: var(--timberwolf);
+  transition: backdrop-filter 1s ease;
+}
+
+.body-card::before {
+  content: "";
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: width 2s ease, height 1.5s ease, background 0.5s ease;
+}
+
+.body-card:hover {
+  backdrop-filter: blur(0px);
 }
 
 .w-100 {

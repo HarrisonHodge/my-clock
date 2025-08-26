@@ -9,6 +9,8 @@ function App() {
   const [name, setName] = useState(null);
   const [birthday, setBirthday] = useState(null);
   const [birthdayInfo, setBirthdayInfo] = useState(null);
+  const [hideDisplay, setHideDisplay] = useState(true);
+  const [hideClock, setHideClock] = useState(true);
 
   useEffect(() => {
     if (!birthday) return;
@@ -19,9 +21,8 @@ function App() {
 
     updateInfo();
     const timer = setInterval(updateInfo, 10);
-    return () => clearInterval(timer);
+    return () => clearInterval(timer); // eslint-disable-next-line
   }, [birthday]);
-
   function capName(val) {
     return String(val).charAt(0).toUpperCase() + String(val).slice(1);
   }
@@ -186,7 +187,9 @@ function App() {
   return (
     <React.Fragment>
       <Container maxWidth="lg">
-        <Clock />
+        {hideClock && (
+          <Clock setHideDisplay={setHideDisplay} hideDisplay={hideDisplay} />
+        )}
         {!name && !birthday ? (
           <Box sx={{ height: "98vh" }}>
             <div className="card">
@@ -198,7 +201,13 @@ function App() {
                 </div>
                 <label>Birth Day</label>
                 <div className="textbox">
-                  <input required type="date" name="birthDate" />
+                  <input
+                    required
+                    type="date"
+                    name="birthDate"
+                    min={"1900-01-01"}
+                    max={new Date().toISOString().split("T")[0]}
+                  />
                 </div>
                 <button type="submit">My Time</button>
               </form>
@@ -206,71 +215,80 @@ function App() {
           </Box>
         ) : (
           <Box sx={{ height: "98vh" }}>
-            <div className="container">
-              <div className="body-card w-100">Hello, {capName(name)}</div>
-              <div className="body-card h-fit">
-                <div className="underline">decades</div>
-                <p>{birthdayInfo?.decades}</p>
-              </div>
-              <div className="body-card h-fit">
-                <div className="underline">years</div>
-                <p>{birthdayInfo?.years}</p>
-              </div>
-              <div className="body-card h-fit">
-                <div className="underline">months</div>
-                <p>{formart(birthdayInfo?.months)}</p>
-              </div>
-              <div className="body-card h-fit">
-                <div className="underline">weeks</div>
-                <p>{formart(birthdayInfo?.weeks)}</p>
-              </div>
-              <div className="body-card h-fit">
-                <div className="underline">days</div>
-                <p>{formart(birthdayInfo?.days)}</p>
-              </div>
-              <div className="body-card h-fit">
-                <div className="underline">hours</div>
-                <p>{formart(birthdayInfo?.hours)}</p>
-              </div>
-              <div className="body-card h-fit">
-                <div className="underline">minutes</div>
-                <p>{formart(birthdayInfo?.minutes)}</p>
-              </div>
-              <div className="body-card h-fit">
-                <div className="underline">seconds</div>
-                <p>{formart(birthdayInfo?.seconds)}</p>
-              </div>
-              <div className="body-card h-fit">
-                <div className="underline">milliseconds</div>
-                <p>{formart(birthdayInfo?.ms)}</p>
-              </div>
-              <div className="body-card w-100">
-                <div>
-                  {birthdayInfo?.exactYears} years, {birthdayInfo?.exactMonths}{" "}
-                  months, {birthdayInfo?.exactDays} days old
+            {hideDisplay && (
+              <div className="container">
+                <div
+                  className="body-card w-100 pointer"
+                  onClick={() => setHideClock(!hideClock)}
+                >
+                  Hello, {capName(name)}
                 </div>
-                <div>
-                  {birthdayInfo?.nextBday.daysUntil} days until next birth day
+                <div className="body-card h-fit">
+                  <div className="underline">decades</div>
+                  <p>{birthdayInfo?.decades}</p>
                 </div>
+                <div className="body-card h-fit">
+                  <div className="underline">years</div>
+                  <p>{birthdayInfo?.years}</p>
+                </div>
+                <div className="body-card h-fit">
+                  <div className="underline">months</div>
+                  <p>{formart(birthdayInfo?.months)}</p>
+                </div>
+                <div className="body-card h-fit">
+                  <div className="underline">weeks</div>
+                  <p>{formart(birthdayInfo?.weeks)}</p>
+                </div>
+                <div className="body-card h-fit">
+                  <div className="underline">days</div>
+                  <p>{formart(birthdayInfo?.days)}</p>
+                </div>
+                <div className="body-card h-fit">
+                  <div className="underline">hours</div>
+                  <p>{formart(birthdayInfo?.hours)}</p>
+                </div>
+                <div className="body-card h-fit">
+                  <div className="underline">minutes</div>
+                  <p>{formart(birthdayInfo?.minutes)}</p>
+                </div>
+                <div className="body-card h-fit">
+                  <div className="underline">seconds</div>
+                  <p>{formart(birthdayInfo?.seconds)}</p>
+                </div>
+                <div className="body-card h-fit">
+                  <div className="underline">milliseconds</div>
+                  <p>{formart(birthdayInfo?.ms)}</p>
+                </div>
+                <div className="body-card w-100">
+                  <div>
+                    {birthdayInfo?.exactYears} years,{" "}
+                    {birthdayInfo?.exactMonths} months,{" "}
+                    {birthdayInfo?.exactDays} days old
+                  </div>
+                  <div>
+                    {birthdayInfo?.nextBday.daysUntil} days until your next
+                    birth day
+                  </div>
+                </div>
+                <div className="body-card h-15">
+                  <p>
+                    You were born on a {birthdayInfo?.dayOfWeek}, the{" "}
+                    {birthdayInfo?.rarity} day of the week to be born
+                  </p>
+                </div>
+                <div className="body-card h-15">
+                  <p>your zodiac sign is a {birthdayInfo?.zodiac}</p>
+                </div>
+                <div className="body-card h-15">
+                  <p>
+                    you were born in the year of the {birthdayInfo?.lunarZodiac}
+                  </p>
+                </div>
+                <div className="body-card h-15">famous person</div>
+                <div className="body-card h-15">most popular song</div>
+                <div className="body-card h-15">most popular movie</div>
               </div>
-              <div className="body-card h-15">
-                <p>
-                  You were born on a {birthdayInfo?.dayOfWeek}, the{" "}
-                  {birthdayInfo?.rarity} day of the week to be born
-                </p>
-              </div>
-              <div className="body-card h-15">
-                <p>your zodiac sign is a {birthdayInfo?.zodiac}</p>
-              </div>
-              <div className="body-card h-15">
-                <p>
-                  you were born in the year of the {birthdayInfo?.lunarZodiac}
-                </p>
-              </div>
-              <div className="body-card h-15"></div>
-              <div className="body-card h-15"></div>
-              <div className="body-card h-15"></div>
-            </div>
+            )}
           </Box>
         )}
       </Container>

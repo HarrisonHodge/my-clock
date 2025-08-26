@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-function Clock() {
+function Clock({ setHideDisplay, hideDisplay }) {
   const secondHandRef = useRef(null);
   const minuteHandRef = useRef(null);
   const hourHandRef = useRef(null);
@@ -36,7 +36,7 @@ function Clock() {
 
   return (
     <div className="clock">
-      <div className="center-dot"></div>
+      <div className="center-dot" onClick={() => setHideDisplay(!hideDisplay)}></div>
       <div ref={hourHandRef} className="hour-hand"></div>
       <div ref={minuteHandRef} className="minute-hand"></div>
       <div ref={secondHandRef} className="second-hand"></div>
