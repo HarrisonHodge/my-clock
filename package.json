@@ -1,7 +1,7 @@
 {
   "name": "simple-react-homepage",
   "version": "0.1.0",
-  "homepage": "https://HarrisonHodge.github.io/",
+  "homepage": "https://HarrisonHodge.github.io/My-Clock",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.14.0",
