@@ -284,9 +284,6 @@ function App() {
                     you were born in the year of the {birthdayInfo?.lunarZodiac}
                   </p>
                 </div>
-                <div className="body-card h-15">famous person</div>
-                <div className="body-card h-15">most popular song</div>
-                <div className="body-card h-15">most popular movie</div>
               </div>
             )}
           </Box>
